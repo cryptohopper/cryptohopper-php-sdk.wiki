@@ -1,19 +1,22 @@
 # Cryptohopper PHP SDK — Wiki
 
-Welcome. The PHP SDK's deep-dive documentation hasn't been migrated into wiki form yet — for now, the README is the canonical source. Substantial wiki pages (Getting Started / Authentication / Error Handling / Rate Limits, matching the other SDKs) are on the roadmap.
+Welcome. This wiki hosts deeper-dive material that doesn't belong in the README: auth flows, error taxonomy, rate-limit strategy, recipes, and design notes. The same content also ships as `docs/` in the [main repo](https://github.com/cryptohopper/cryptohopper-php-sdk/tree/main/docs) — wiki pages are kept in sync with each SDK release.
 
-## Where to find things today
+## Quick links
 
-- [README](https://github.com/cryptohopper/cryptohopper-php-sdk/blob/main/README.md) — install, quickstart, every resource and method
-- [CHANGELOG](https://github.com/cryptohopper/cryptohopper-php-sdk/blob/main/CHANGELOG.md) — what changed per release
+- [[Getting Started|Getting-Started]] — install, first call, common pitfalls
+- [[Authentication]] — bearer tokens, app keys, BYO Guzzle client, refresh-token pattern
+- [[Error Handling|Error-Handling]] — every error code, the iter-16 TIMEOUT vs NETWORK_ERROR fix, retry wrapper, Sentry/Laravel integration
+- [[Rate Limits|Rate-Limits]] — 429 retry logic, queue-based concurrency, multi-process PHP-FPM coordination
+
+## Other resources
+
 - [Package on Packagist](https://packagist.org/packages/cryptohopper/sdk)
 - [Source code](https://github.com/cryptohopper/cryptohopper-php-sdk)
 - [Public API docs](https://docs.cryptohopper.com)
 - [Shared SDK versioning policy](https://github.com/cryptohopper/cryptohopper-resources/blob/main/VERSIONING.md)
 - [Overview of all official SDKs](https://github.com/cryptohopper/cryptohopper-resources/blob/main/docs/sdks.md)
 
-## Sibling SDKs with deeper docs
+## Sibling SDKs
 
-The Node, Python, Go, Ruby, and Rust SDK wikis have already been written. The shape and patterns translate cleanly to PHP — the wiki content is a faithful port (PSR-7 client semantics, `composer` install, exception-based error handling).
-
-In the meantime, the [Node SDK wiki](https://github.com/cryptohopper/cryptohopper-node-sdk/wiki) is the best parallel reference for understanding the SDK's overall design (error taxonomy, retry model, rate-limit handling, etc.).
+Every official SDK covers the same 18 API domains with the same error taxonomy and retry model: Node, Python, Go, Ruby, Rust, PHP, Dart, Swift, plus the `cryptohopper` CLI.
