@@ -6,7 +6,7 @@ Welcome. This wiki hosts deeper-dive material that doesn't belong in the README:
 
 - [[Getting Started|Getting-Started]] — install, first call, common pitfalls
 - [[Authentication]] — bearer tokens, app keys, BYO Guzzle client, refresh-token pattern
-- [[Error Handling|Error-Handling]] — every error code, the iter-16 TIMEOUT vs NETWORK_ERROR fix, retry wrapper, Sentry/Laravel integration
+- [[Error Handling|Error-Handling]] — every error code, TIMEOUT vs NETWORK_ERROR discrimination, retry wrapper, Sentry/Laravel integration
 - [[Rate Limits|Rate-Limits]] — 429 retry logic, queue-based concurrency, multi-process PHP-FPM coordination
 - [[Recipes]] — copyable patterns: backtest polling, fill detection, PHP 8 match on errors, BYO Guzzle middleware, MockHandler testing
 
