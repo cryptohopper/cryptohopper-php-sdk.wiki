@@ -1,6 +1,6 @@
 # Authentication
 
-Every SDK request (except a handful of public endpoints) requires an OAuth2 bearer token:
+Every SDK request requires an OAuth2 bearer token (the AWS API Gateway in front of the production API rejects every unauthenticated call as of today, including conceptually-"public" market-data routes):
 
 ```
 Authorization: Bearer <40-char token>
@@ -180,17 +180,7 @@ $promises = function () use ($hopperIds, $client) {
 
 In practice, most PHP apps keep things synchronous. See [Rate Limits](Rate-Limits.md) for capping concurrency at the API quota.
 
-## Public-only access (no token)
+## Authentication is required on every endpoint
 
-A handful of endpoints accept anonymous calls:
+The AWS API Gateway in front of the production API rejects every call without a valid OAuth bearer token (returns `405 Missing Authentication Token`). This holds even on routes the API conceptually treats as "public market data" like `/exchange/ticker` and `/market/homepage`. There is no way to call the SDK without a real token today.
 
-- `/market/*` — marketplace browse
-- `/platform/*` — i18n, country list, blog feed
-- `/exchange/ticker`, `/exchange/candle`, `/exchange/orderbook`, `/exchange/markets`, `/exchange/exchanges`, `/exchange/forex-rates` — public market data
-
-The SDK still requires a non-empty `apiKey:` at construction; pass any placeholder if you only intend to hit public endpoints. The server ignores the bearer header on whitelisted routes.
-
-```php
-$client = new Client(apiKey: 'anonymous');
-$btc = $client->exchange->ticker(exchange: 'binance', market: 'BTC/USDT');
-```
