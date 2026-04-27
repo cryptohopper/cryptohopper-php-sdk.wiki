@@ -9,6 +9,7 @@ Welcome. This wiki hosts deeper-dive material that doesn't belong in the README:
 - [[Error Handling|Error-Handling]] — every error code, TIMEOUT vs NETWORK_ERROR discrimination, retry wrapper, Sentry/Laravel integration
 - [[Rate Limits|Rate-Limits]] — 429 retry logic, queue-based concurrency, multi-process PHP-FPM coordination
 - [[Recipes]] — copyable patterns: backtest polling, fill detection, PHP 8 match on errors, BYO Guzzle middleware, MockHandler testing
+- [[Comparison]] — same operations side-by-side across all 9 SDKs (Node, Python, Go, Ruby, Rust, PHP, Dart, Swift, CLI)
 
 ## Other resources
 
